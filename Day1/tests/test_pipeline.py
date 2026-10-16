@@ -81,10 +81,12 @@ class TestAPI:
             "Latitude": 37.5, "Longitude": -122.0,
         }
         r = client.post("/predict", json=sample)
-        if r.status_code == 200:
-            data = r.json()
-            assert "predicted_price_usd" in data
-            assert data["predicted_price_usd"] > 0
+        if r.status_code == 503:
+            pytest.skip("Chưa có model — chạy main.py trước")
+        assert r.status_code == 200  # trước đây lỗi 500 vẫn "pass" âm thầm
+        data = r.json()
+        assert "predicted_price_usd" in data
+        assert data["predicted_price_usd"] > 0
 
     def test_predict_invalid_input(self):
         """Pydantic phải reject input không hợp lệ."""

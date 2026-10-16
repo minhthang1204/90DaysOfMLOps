@@ -6,7 +6,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 import pickle
-import numpy as np
+import pandas as pd
 
 from src.config import MODEL_PATH, SCALER_PATH
 
@@ -51,6 +51,8 @@ class PredictionResponse(BaseModel):
     predicted_price_usd: int
     model_version: str = "1.0"
 
+    model_config = {"protected_namespaces": ()}  # cho phép field tên "model_*"
+
 
 @app.get("/health")
 def health():
@@ -62,13 +64,11 @@ def predict(features: HouseFeatures):
     if MODEL is None:
         raise HTTPException(status_code=503, detail="Model not loaded — run main.py first")
 
-    input_array = np.array([[
-        features.MedInc, features.HouseAge, features.AveRooms,
-        features.AveBedrms, features.Population, features.AveOccup,
-        features.Latitude, features.Longitude,
-    ]])
+    # Dùng DataFrame + đúng thứ tự cột mà scaler đã thấy lúc train (feature_names_in_)
+    # → nếu tên/thứ tự cột lệch, sklearn sẽ báo lỗi thay vì âm thầm đoán sai
+    input_df = pd.DataFrame([features.model_dump()])[list(SCALER.feature_names_in_)]
 
-    input_scaled = SCALER.transform(input_array)
+    input_scaled = SCALER.transform(input_df)
     price_100k = float(MODEL.predict(input_scaled)[0])
 
     return PredictionResponse(

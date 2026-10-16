@@ -26,7 +26,7 @@ TEST_SIZE    = float(os.getenv("TEST_SIZE", 0.2))
 RANDOM_STATE = int(os.getenv("RANDOM_STATE", 42))
 N_ESTIMATORS = int(os.getenv("N_ESTIMATORS", 100))
 
-SCALER_PATH = "artifacts/scaler.pkl"
-
-# Thêm dòng này — trỏ vào folder data trong project
-DATA_HOME = os.path.join(os.path.dirname(__file__), "..", "data", "raw")
+# Data — trỏ vào folder chứa cal_housing_py3.pkz (đã commit) → không cần tải lại
+# (tránh lỗi SSL/proxy khi fetch_california_housing phải download)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_HOME = os.getenv("DATA_HOME", os.path.join(PROJECT_ROOT, "scikit_learn_data"))

@@ -1,6 +1,8 @@
 # 🗺️ LỘ TRÌNH HỌC AI CODE + DevMLOps
 # Dành cho: Trung cấp Python/OOP | 2–3h/ngày | 90 ngày
 
+> 📌 **Phiên bản chuẩn hóa cho Mobile Dev (+ NestJS / Spring Boot) → Fullstack AI & MLOps:** Xem tại [`ROADMAP_FULLSTACK_AI.md`](./ROADMAP_FULLSTACK_AI.md)
+
 ---
 
 ## 📌 TỔNG QUAN 3 GIAI ĐOẠN
